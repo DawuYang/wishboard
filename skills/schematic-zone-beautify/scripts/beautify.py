@@ -137,6 +137,24 @@ def has_pass_verdict(output: str) -> bool:
     return bool(re.search(r"^verdict:\s*pass\b", output, re.MULTILINE))
 
 
+# 重要：`verdict: pass` 是**规划阶段**结论，会先于 --apply 的执行结果打印。
+# 只判它会把「规划通过但断言①拒绝落地」误判成成功（本项目真实踩过这个假通过）。
+APPLY_FAILURE_MARKERS = (
+    "断言①红",
+    "断言②红",
+    "回滚",
+    "PARTIAL STATE",
+    "已中止",
+    "拒绝",
+)
+
+
+def apply_succeeded(output: str) -> bool:
+    return has_pass_verdict(output) and not any(
+        marker in output for marker in APPLY_FAILURE_MARKERS
+    )
+
+
 def saved_true(output: str) -> bool:
     return bool(re.search(r'"saved"\s*:\s*true', output))
 
@@ -252,7 +270,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         _, out = run(cli, env, [*arrange_args, "--apply"])
-        require(has_pass_verdict(out), "重排已落地且自检通过", out)
+        require(
+            apply_succeeded(out),
+            "重排已落地（规划 pass 且无断言/回滚失败）",
+            out,
+        )
 
         # 6) 画框 + 验收
         step("6/6 画框与验收")

@@ -1,0 +1,1143 @@
+﻿{
+  "id": "req_114",
+  "type": "response",
+  "version": "v1",
+  "windowId": "4679d74a-73a4-4d51-8c73-f6e7ebaca4d7",
+  "createdAt": "2026-12-06T08:32:01.2244517Z",
+  "ok": true,
+  "result": {
+    "check": {
+      "findings": [],
+      "passed": true,
+      "summary": {
+        "componentsWithFloating": 0,
+        "danglingWires": 0,
+        "floatingPins": 0,
+        "geomNetMismatches": 0,
+        "multiNetWires": 0,
+        "netMarkerMismatches": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0,
+        "wireContacts": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0
+      }
+    },
+    "componentCount": 44,
+    "components": [
+      {
+        "componentType": "sheet",
+        "designator": "",
+        "footprint": "",
+        "name": "",
+        "pins": [],
+        "primitiveId": "16f5d7b2591af0c4",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "componentType": "part",
+        "designator": "C1",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0402",
+          "uuid": "a8a398afc2983f54"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "GND",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "VBAT_ADC",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "0bb43d290b8723d2",
+        "supplierId": "C1525",
+        "uniqueId": "gge1",
+        "x": 400,
+        "y": 300
+      },
+      {
+        "componentType": "part",
+        "designator": "C2",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805",
+          "uuid": "462c8ca4698898c1"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "net": "BAT_P",
+            "number": "1"
+          },
+          {
+            "name": "2",
+            "net": "GND",
+            "number": "2"
+          }
+        ],
+        "primitiveId": "d3d7d1c5c5238dbe",
+        "supplierId": "C45783",
+        "uniqueId": "gge2",
+        "x": 520,
+        "y": 300
+      },
+      {
+        "componentType": "part",
+        "designator": "C3",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805",
+          "uuid": "462c8ca4698898c1"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "net": "VBUS_5V",
+            "number": "1"
+          },
+          {
+            "name": "2",
+            "net": "GND",
+            "number": "2"
+          }
+        ],
+        "primitiveId": "d071da3de6aa0b4f",
+        "supplierId": "C45783",
+        "uniqueId": "gge3",
+        "x": 640,
+        "y": 300
+      },
+      {
+        "componentType": "part",
+        "designator": "Q1",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SOT-363_L2.1-W1.3-P0.65-LS2.3-BL",
+          "uuid": "110cb78f50e9d9d8"
+        },
+        "name": "={Manufacturer Part}",
+        "pins": [
+          {
+            "name": "G1",
+            "net": "GND",
+            "number": "2"
+          },
+          {
+            "name": "S1",
+            "net": "GND",
+            "number": "1"
+          },
+          {
+            "name": "D1",
+            "net": "C1_N15",
+            "number": "6"
+          }
+        ],
+        "primitiveId": "66442ae447d14d13",
+        "supplierId": "C99824",
+        "uniqueId": "gge4",
+        "x": 760,
+        "y": 300
+      },
+      {
+        "componentType": "part",
+        "designator": "Q2",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SOT-363_L2.1-W1.3-P0.65-LS2.3-BL",
+          "uuid": "110cb78f50e9d9d8"
+        },
+        "name": "={Manufacturer Part}",
+        "pins": [
+          {
+            "name": "G1",
+            "net": "C1_N15",
+            "number": "2"
+          },
+          {
+            "name": "S1",
+            "net": "BAT_P",
+            "number": "1"
+          },
+          {
+            "name": "D1",
+            "net": "C1_N17",
+            "number": "6"
+          }
+        ],
+        "primitiveId": "a4198c9cce8b0e4a",
+        "supplierId": "C99824",
+        "uniqueId": "gge5",
+        "x": 400,
+        "y": 420
+      },
+      {
+        "componentType": "part",
+        "designator": "R1",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0402",
+          "uuid": "7c8f8fa5cc903d5a"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "GND",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "GND",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "241ce9978581a948",
+        "supplierId": "C25744",
+        "uniqueId": "gge6",
+        "x": 520,
+        "y": 420
+      },
+      {
+        "componentType": "part",
+        "designator": "R2",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0402",
+          "uuid": "7c8f8fa5cc903d5a"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "VBAT_ADC",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "C1_N17",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "fd8285987a9408ba",
+        "supplierId": "C11702",
+        "uniqueId": "gge7",
+        "x": 640,
+        "y": 420
+      },
+      {
+        "componentType": "part",
+        "designator": "R3",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0402",
+          "uuid": "7c8f8fa5cc903d5a"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "GND",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "VBAT_ADC",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "f5a2495db831b3c3",
+        "supplierId": "C11702",
+        "uniqueId": "gge8",
+        "x": 760,
+        "y": 420
+      },
+      {
+        "componentType": "part",
+        "designator": "R4",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0402",
+          "uuid": "7c8f8fa5cc903d5a"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "GND",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "VBUS_5V",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "53bc5b7d43c31e34",
+        "supplierId": "C26083",
+        "uniqueId": "gge9",
+        "x": 400,
+        "y": 540
+      },
+      {
+        "componentType": "part",
+        "designator": "R5",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0402",
+          "uuid": "7c8f8fa5cc903d5a"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "BAT_P",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "C1_N15",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "5692c2cf4994653d",
+        "supplierId": "C25741",
+        "uniqueId": "gge10",
+        "x": 520,
+        "y": 540
+      },
+      {
+        "componentType": "part",
+        "designator": "R6",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0402",
+          "uuid": "7c8f8fa5cc903d5a"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "GND",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "C1_N3",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "7da5f985d15bc8b6",
+        "supplierId": "C25940",
+        "uniqueId": "gge11",
+        "x": 640,
+        "y": 540
+      },
+      {
+        "componentType": "part",
+        "designator": "R7",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0402",
+          "uuid": "7c8f8fa5cc903d5a"
+        },
+        "name": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "net": "VSYS",
+            "number": "2"
+          },
+          {
+            "name": "1",
+            "net": "CHG_STAT",
+            "number": "1"
+          }
+        ],
+        "primitiveId": "bb36174c5f14797a",
+        "supplierId": "C25741",
+        "uniqueId": "gge12",
+        "x": 760,
+        "y": 540
+      },
+      {
+        "componentType": "part",
+        "designator": "U1",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "DFN-8_L2.0-W2.0-P0.50-TL-EP1.6",
+          "uuid": "c27a1df907a96a36"
+        },
+        "name": "={Manufacturer Part}",
+        "pins": [
+          {
+            "name": "TEMP",
+            "net": "GND",
+            "number": "1"
+          },
+          {
+            "name": "PROG",
+            "net": "C1_N3",
+            "number": "2"
+          },
+          {
+            "name": "GND",
+            "net": "GND",
+            "number": "3"
+          },
+          {
+            "name": "VCC",
+            "net": "VBUS_5V",
+            "number": "4"
+          },
+          {
+            "name": "BAT",
+            "net": "BAT_P",
+            "number": "5"
+          },
+          {
+            "name": "DONE",
+            "net": "DONE",
+            "number": "6"
+          },
+          {
+            "name": "CHRG",
+            "net": "CHG_STAT",
+            "number": "7"
+          },
+          {
+            "name": "CE",
+            "net": "VBUS_5V",
+            "number": "8"
+          },
+          {
+            "name": "1",
+            "net": "GND",
+            "number": "9"
+          }
+        ],
+        "primitiveId": "d64f2d84ff42d607",
+        "supplierId": "C5124109",
+        "uniqueId": "gge13",
+        "x": 400,
+        "y": 710
+      },
+      {
+        "componentType": "part",
+        "designator": "U2",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+          "uuid": "dcb44d6e0352067f"
+        },
+        "name": "={Manufacturer Part}",
+        "pins": [
+          {
+            "name": "GND",
+            "net": "GND",
+            "number": "1"
+          },
+          {
+            "name": "VO-",
+            "net": "VSYS",
+            "number": "2"
+          },
+          {
+            "name": "VI+",
+            "net": "VBUS_5V",
+            "number": "3"
+          }
+        ],
+        "primitiveId": "f8feb5f3ad9091b3",
+        "supplierId": "C5456874",
+        "uniqueId": "gge14",
+        "x": 620,
+        "y": 710
+      },
+      {
+        "componentType": "part",
+        "designator": "U3",
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+          "uuid": "dcb44d6e0352067f"
+        },
+        "name": "={Manufacturer Part}",
+        "pins": [
+          {
+            "name": "GND",
+            "net": "GND",
+            "number": "1"
+          },
+          {
+            "name": "VO-",
+            "net": "VSYS",
+            "number": "2"
+          },
+          {
+            "name": "VI+",
+            "net": "BAT_P",
+            "number": "3"
+          }
+        ],
+        "primitiveId": "b1114f5f6c5013a5",
+        "supplierId": "C5456874",
+        "uniqueId": "gge15",
+        "x": 840,
+        "y": 710
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBUS_5V",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "d50aabccb28e6810",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 480,
+        "y": 725
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBUS_5V",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "b382f6c64bdf7641",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 585,
+        "y": 300
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "b5acf3d4bc7ebf37",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 680,
+        "y": 540
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBUS_5V",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "89451d1a8c64f59e",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 275,
+        "y": 715
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBUS_5V",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "f1ebebc9f9f81937",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 345,
+        "y": 540
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "315ff7d712854322",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 440,
+        "y": 540
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VSYS",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "64252d8fce1a071d",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 800,
+        "y": 540
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "453e9b7b2539909a",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 505,
+        "y": 695
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "9da59f8bddedf6dd",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 400,
+        "y": 655
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "d4f532d212275e20",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 245,
+        "y": 725
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "4d60087102d63432",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 680,
+        "y": 300
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "eb25f1fe1cc1f0d8",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 560,
+        "y": 300
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "588baf1f86753f22",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 565,
+        "y": 715
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "445766bd4a09d2ff",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 755,
+        "y": 715
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBUS_5V",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "a598f6e90dd36ee7",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 690,
+        "y": 710
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VSYS",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "888d421c7aafe39c",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 540,
+        "y": 705
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VSYS",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "6868b2bf284c15b7",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 785,
+        "y": 705
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "de4b927c9442097f",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 720,
+        "y": 290
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "49cbbacd1be69461",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 480,
+        "y": 420
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "a801fd2160812ab5",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 560,
+        "y": 420
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "6d3ccfe1d698d995",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 770,
+        "y": 260
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBAT_ADC",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "37c450452255c7d8",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 700,
+        "y": 420
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBAT_ADC",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "334bc11a34e78bae",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 700,
+        "y": 420
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "VBAT_ADC",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "7499a9bb9fca4242",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 340,
+        "y": 300
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "779e4846f8e11ad8",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 800,
+        "y": 420
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "GND",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "a3e8af212206a8ca",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 440,
+        "y": 300
+      },
+      {
+        "componentType": "netflag",
+        "designator": "",
+        "footprint": "",
+        "name": "BAT_P",
+        "pins": [
+          {
+            "name": "Pin1",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "d5fcd0f89e8e564a",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 570,
+        "y": 540
+      },
+      {
+        "componentType": "netport",
+        "designator": "",
+        "footprint": "",
+        "name": "DONE",
+        "pins": [
+          {
+            "name": "BI",
+            "net": null,
+            "number": "1"
+          }
+        ],
+        "primitiveId": "4349131f365043bc",
+        "supplierId": "",
+        "uniqueId": "",
+        "x": 325,
+        "y": 705
+      }
+    ],
+    "floatingPinCount": 0,
+    "floatingPins": [],
+    "netCount": 10,
+    "netlistAvailable": true,
+    "nets": [
+      {
+        "degree": 5,
+        "isGlobal": false,
+        "net": "BAT_P",
+        "pins": [
+          "C2.1",
+          "Q2.1",
+          "R5.2",
+          "U1.5",
+          "U3.3"
+        ]
+      },
+      {
+        "degree": 3,
+        "isGlobal": false,
+        "net": "C1_N15",
+        "pins": [
+          "Q1.6",
+          "Q2.2",
+          "R5.1"
+        ]
+      },
+      {
+        "degree": 2,
+        "isGlobal": false,
+        "net": "C1_N17",
+        "pins": [
+          "Q2.6",
+          "R2.1"
+        ]
+      },
+      {
+        "degree": 2,
+        "isGlobal": false,
+        "net": "C1_N3",
+        "pins": [
+          "R6.1",
+          "U1.2"
+        ]
+      },
+      {
+        "degree": 2,
+        "isGlobal": false,
+        "net": "CHG_STAT",
+        "pins": [
+          "R7.1",
+          "U1.7"
+        ]
+      },
+      {
+        "degree": 1,
+        "isGlobal": false,
+        "net": "DONE",
+        "pins": [
+          "U1.6"
+        ]
+      },
+      {
+        "degree": 15,
+        "isGlobal": true,
+        "net": "GND",
+        "pins": [
+          "C1.2",
+          "C2.2",
+          "C3.2",
+          "Q1.2",
+          "Q1.1",
+          "R1.2",
+          "R1.1",
+          "R3.2",
+          "R4.2",
+          "R6.2",
+          "U1.1",
+          "U1.3",
+          "U1.9",
+          "U2.1",
+          "U3.1"
+        ]
+      },
+      {
+        "degree": 3,
+        "isGlobal": false,
+        "net": "VBAT_ADC",
+        "pins": [
+          "C1.1",
+          "R2.2",
+          "R3.1"
+        ]
+      },
+      {
+        "degree": 5,
+        "isGlobal": false,
+        "net": "VBUS_5V",
+        "pins": [
+          "C3.1",
+          "R4.1",
+          "U1.4",
+          "U1.8",
+          "U2.3"
+        ]
+      },
+      {
+        "degree": 3,
+        "isGlobal": true,
+        "net": "VSYS",
+        "pins": [
+          "R7.2",
+          "U2.2",
+          "U3.2"
+        ]
+      }
+    ]
+  },
+  "context": {
+    "projectUuid": "c4bc3a623ce64b2a9976eaf5649dff4e",
+    "projectName": "wishboard-case1-555",
+    "documentUuid": "6cd8f667cb0c3a21",
+    "documentType": "schematic",
+    "tabId": "6cd8f667cb0c3a21@c4bc3a623ce64b2a9976eaf5649dff4e",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "c4bc3a623ce64b2a9976eaf5649dff4e",
+    "projectName": "wishboard-case1-555",
+    "documentUuid": "6cd8f667cb0c3a21",
+    "documentType": "schematic",
+    "tabId": "6cd8f667cb0c3a21@c4bc3a623ce64b2a9976eaf5649dff4e",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 254,
+  "seqAbandoned": 0
+}

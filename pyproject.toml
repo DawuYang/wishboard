@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wishboard"
+version = "0.1.0"
+description = "许愿式端到端硬件开发 Agent：一句话需求 → 需求契约 → 可打样工程"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "WishBoard" }]
+keywords = ["EasyEDA", "EDA", "Agent", "hardware", "wishboard"]
+dependencies = []
+# S0 只用标准库：裸 Python 3.12 可直接运行，不引入 pydantic / pytest 等第三方依赖。
+
+[project.scripts]
+wishboard = "wishboard.__main__:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

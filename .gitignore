@@ -1,0 +1,30 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- 密钥与环境 ----
+.env
+.env.*
+!.env.example
+*.key
+secrets/
+
+# ---- 运行产物 ----
+runs/
+out/
+dist/
+build/
+*.log
+
+# ---- 本地工具（第三方二进制不入库）----
+tools/
+
+# ---- EDA 工程中间件 ----
+*.eprj3.bak
+*.autosave

@@ -79,6 +79,9 @@ Number = int | float
 class WishBoardError(Exception):
     """契约层错误基类。"""
 
+    #: 附加说明（例如“模型不可用，已退回规则解析”），由上层按需填充。
+    note: str = ""
+
 
 class ContractInvalid(WishBoardError):
     """结构不合法：字段缺失/类型不对/断言不可机判等。"""
@@ -550,12 +553,12 @@ def _detect_conflicts(contract: Contract) -> list[str]:
     short_side = min(width, height)
     if short_side < MIN_BOARD_SIDE_MM:
         conflicts.append(
-            f"mechanical.max_size_mm = {width}×{height}mm：短边 {short_side}mm 小于可用下限 "
+            f"尺寸上限 mechanical.max_size_mm = {width}×{height}mm：短边 {short_side}mm 小于可用下限 "
             f"{MIN_BOARD_SIDE_MM:g}mm，放不下 Type-C 等必要器件"
         )
     elif width * height < MIN_BOARD_AREA_MM2:
         conflicts.append(
-            f"mechanical.max_size_mm = {width}×{height}mm：面积 {width * height:g}mm² 小于布局下限 "
+            f"尺寸上限 mechanical.max_size_mm = {width}×{height}mm：面积 {width * height:g}mm² 小于布局下限 "
             f"{MIN_BOARD_AREA_MM2:g}mm²，器件需求无法满足"
         )
     return conflicts

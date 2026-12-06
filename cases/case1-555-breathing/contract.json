@@ -1,0 +1,57 @@
+{
+  "project": "li-ion-555-breathing",
+  "power": {
+    "input": "usb-c-5v",
+    "battery": "li-ion-3.7v",
+    "rails": [
+      "vsys"
+    ]
+  },
+  "functions": [
+    {
+      "id": "F1",
+      "desc": "呼吸灯效",
+      "assert": "LED 亮度以 2.0±0.5s 为周期往复变化，不出现闪烁跳变"
+    },
+    {
+      "id": "F2",
+      "desc": "555 无稳态振荡",
+      "assert": "555 输出振荡频率 0.5~2.0Hz，占空比 45%~55%"
+    },
+    {
+      "id": "F3",
+      "desc": "锂电充电管理",
+      "assert": "充电电流 0.15~0.25A（PROG 电阻 4.7k），满电截止电压 4.2±0.05V"
+    },
+    {
+      "id": "F4",
+      "desc": "电源路径自动切换",
+      "assert": "插入 Type-C 时由 VBUS 5V 供电并同时充电，拔出后自动切到电池，切换压降 ≤0.3V"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "J1",
+      "type": "usb-c",
+      "role": "charge+power"
+    },
+    {
+      "id": "J2",
+      "type": "battery-connector",
+      "role": "battery"
+    }
+  ],
+  "mechanical": {
+    "max_size_mm": [
+      40,
+      30
+    ],
+    "layers": 2,
+    "mounting": []
+  },
+  "cost": {
+    "bom_max_cny": 15,
+    "qty": 1
+  },
+  "locked": []
+}

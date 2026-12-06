@@ -68,8 +68,8 @@ _LAYER_RULES: tuple[tuple[str, int], ...] = (
 _FUNCTION_RULES: tuple[tuple[tuple[str, ...], str, str], ...] = (
     (("呼吸灯", "呼吸"), "呼吸灯效", "LED 亮度以 2.0±0.5s 为周期往复变化"),
     (("555",), "555 振荡电路", "555 输出振荡频率 0.5~2.0Hz"),
+    (("充电",), "锂电充电管理", "充电电流 0.3~1.0A，满电截止电压 4.2±0.05V"),
     (("按键", "按钮", "轻触"), "按键调光", "按键每按下一次，亮度档位 +1，共 ≥3 档可循环"),
-    (("调光", "亮度调节"), "调光", "亮度至少 3 档可调，相邻档位亮度差 ≥20%"),
     (("传感器", "传感"), "传感器采集", "采样率 ≥1Hz，数据可被主控读取"),
     (("i2c", "i²c"), "I2C 通信", "I2C 时钟 100~400kHz，地址可读回"),
     (("蜂鸣", "喇叭", "声音"), "声音提示", "蜂鸣器声压 ≥70dB@10cm"),
@@ -119,20 +119,28 @@ def parse(text: str, *, allow_llm: bool = True) -> Contract:
         rule_error = exc
 
     # ---- 第二步：规则解不全时才调用 LLM ----
+    fallback_note = ""
     if allow_llm:
         config = _llm_config()
-        if config is not None:
+        if config is None:
+            fallback_note = (
+                "未配置 WISHBOARD_BASE_URL / WISHBOARD_MODEL / WISHBOARD_API_KEY，"
+                "当前结论仅来自离线规则解析。"
+            )
+        else:
             try:
                 return _llm_parse(requirement, draft, rule_error, config)
-            except _LLMUnavailable:
-                pass  # 网络/响应异常：退回规则结论，不把工具故障当作用户错误
+            except _LLMUnavailable as exc:
+                # 网络/响应异常：退回规则结论，不把工具故障当作用户错误。
+                fallback_note = f"模型调用失败（{exc}），已退回离线规则解析。"
             except (ContractInvalid, ConstraintConflict):
-                pass  # 模型重试后仍不合规：以确定性规则结论为准
+                # 模型重试后仍不合规：以确定性规则结论为准。
+                fallback_note = "模型重试后输出仍不合规，已退回离线规则解析。"
             except NeedInfo:
                 raise  # 模型确认缺信息：正常追问用户
 
-    # ---- 第三步：规则兜底 ----
-    return _raise_rule_fallback(draft, rule_error)
+    # ---- 第三步：规则兜底（按 docs/02-架构设计.md §6 标注兜底原因）----
+    return _raise_rule_fallback(draft, rule_error, fallback_note)
 
 
 # --------------------------------------------------------------------------- #
@@ -176,6 +184,12 @@ def _rule_functions(text: str, lowered: str) -> list[dict[str, str]]:
         # lowered 只折叠英文字母，中文不变，所以一个 haystack 覆盖两类关键词。
         if any(keyword in lowered for keyword in keywords):
             add(desc, assertion)
+
+    # 泛化调光：已有“按键调光”时不再重复；否则单独补一条。
+    if any(keyword in lowered for keyword in ("调光", "亮度调节")) and not any(
+        "按键" in item["desc"] for item in specs
+    ):
+        add("调光", "亮度至少 3 档可调，相邻档位亮度差 ≥20%")
 
     # 泛化灯效：只在没有更具体灯效功能时补一条。
     if not any("灯" in item["desc"] for item in specs) and ("led" in lowered or "灯" in text):
@@ -231,8 +245,10 @@ def _rule_power(text: str, lowered: str) -> dict[str, Any] | None:
         return None
 
     used: set[int | float] = set()
-    if power_input.startswith("usb-c") or power_input == "usb-5v":
+    if power_input.startswith("usb-c") or power_input.startswith("usb-"):
         used.add(5)
+    elif power_input.startswith("dc-") and power_input.endswith("v"):
+        used.add(_to_number(power_input[3:-1]))
     if battery_volt is not None:
         used.add(battery_volt)
     rails: list[str] = []
@@ -309,7 +325,9 @@ def _project_slug(
     return "-".join(tags)
 
 
-def _raise_rule_fallback(draft: dict[str, Any], error: WishBoardError) -> Contract:
+def _raise_rule_fallback(
+    draft: dict[str, Any], error: WishBoardError, note: str = ""
+) -> Contract:
     """规则兜底：功能都没解析出来时先追问“要做什么”，其余按规则结论抛出。"""
     if not draft.get("functions"):
         questions: list[Question | str] = [
@@ -321,7 +339,10 @@ def _raise_rule_fallback(draft: dict[str, Any], error: WishBoardError) -> Contra
         ]
         if isinstance(error, NeedInfo):
             questions.extend(error.questions)
-        raise NeedInfo(questions)
+        need_info = NeedInfo(questions)
+        need_info.note = note
+        raise need_info
+    error.note = note
     raise error
 
 

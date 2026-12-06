@@ -70,6 +70,16 @@ def _build_parser() -> argparse.ArgumentParser:
     render_parser.add_argument(
         "--out", metavar="PATH", help="把 Markdown 验收表写入指定文件"
     )
+
+    validate_parser = subparsers.add_parser(
+        "validate", help="校验一份已有契约 JSON（人工定稿的契约也走同一套判定）"
+    )
+    validate_parser.add_argument(
+        "file", metavar="PATH", help="契约 JSON 文件路径"
+    )
+    validate_parser.add_argument(
+        "--out", metavar="PATH", help="校验通过后把 Markdown 验收表写入指定文件"
+    )
     return parser
 
 
@@ -109,6 +119,13 @@ def _load_contract(args: argparse.Namespace) -> Contract:
     return parse(requirement)
 
 
+def _print_note(error: Exception) -> None:
+    """打印错误对象上的附加说明（例如规则兜底原因）。"""
+    note = getattr(error, "note", "")
+    if note:
+        print(f"  注：{note}", file=sys.stderr)
+
+
 def _print_need_info(error: NeedInfo) -> None:
     print("需要补充信息后才能生成契约（不编造默认值）：", file=sys.stderr)
     for index, question in enumerate(error.questions, start=1):
@@ -116,12 +133,14 @@ def _print_need_info(error: NeedInfo) -> None:
         why = getattr(question, "why", "")
         if why:
             print(f"     为什么必须问：{why}", file=sys.stderr)
+    _print_note(error)
 
 
 def _print_conflict(error: ConstraintConflict) -> None:
     print("约束冲突（不静默妥协，请调整需求）：", file=sys.stderr)
     for item in error.conflicts:
         print(f"  - {item}", file=sys.stderr)
+    _print_note(error)
 
 
 def _cmd_contract(args: argparse.Namespace) -> int:
@@ -138,6 +157,7 @@ def _cmd_contract(args: argparse.Namespace) -> int:
         return EXIT_ERROR
     except ContractInvalid as exc:
         print(f"契约结构不合法：{exc}", file=sys.stderr)
+        _print_note(exc)
         return EXIT_ERROR
 
     payload = contract.to_json()
@@ -168,6 +188,7 @@ def _cmd_render(args: argparse.Namespace) -> int:
         return EXIT_ERROR
     except ContractInvalid as exc:
         print(f"契约结构不合法：{exc}", file=sys.stderr)
+        _print_note(exc)
         return EXIT_ERROR
 
     markdown = render_markdown(contract)
@@ -184,6 +205,50 @@ def _cmd_render(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_validate(args: argparse.Namespace) -> int:
+    """校验人工定稿的契约 JSON，走与解析路径完全相同的三层判定。
+
+    用途：S0 的契约可能由人定稿（例如按真实选型回填充电电流），
+    此时仍需证明它通过同一套 schema/完整性/冲突校验，而不是“人写的就算”。
+    """
+    path = Path(args.file)
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except OSError as exc:
+        print(f"读取契约文件失败：{exc}", file=sys.stderr)
+        return EXIT_ERROR
+    try:
+        contract = Contract.from_json(text)
+        contract.validate()
+    except NeedInfo as exc:
+        _print_need_info(exc)
+        return EXIT_NEED_INFO
+    except ConstraintConflict as exc:
+        _print_conflict(exc)
+        return EXIT_ERROR
+    except ContractInvalid as exc:
+        print(f"契约结构不合法：{exc}", file=sys.stderr)
+        _print_note(exc)
+        return EXIT_ERROR
+
+    print(f"✓ 契约通过校验：{path}")
+    print(f"  工程 {contract.project}｜功能 {len(contract.functions)} 项"
+          f"｜接口 {len(contract.interfaces)} 项"
+          f"｜尺寸 {contract.mechanical.max_size_mm[0]}×{contract.mechanical.max_size_mm[1]}mm"
+          f"｜BOM ≤ {contract.cost.bom_max_cny} 元"
+          f"｜锁定 {len(contract.locked)} 项")
+    if args.out:
+        target = Path(args.out)
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(render_markdown(contract), encoding="utf-8")
+        except OSError as exc:
+            print(f"写入验收表失败：{exc}", file=sys.stderr)
+            return EXIT_ERROR
+        print(f"[wishboard] 验收表已写入 {target}", file=sys.stderr)
+    return EXIT_OK
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI 主函数；返回进程退出码。"""
     _configure_streams()
@@ -193,6 +258,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_contract(args)
     if args.command == "render":
         return _cmd_render(args)
+    if args.command == "validate":
+        return _cmd_validate(args)
     parser.print_help()
     return EXIT_OK
 

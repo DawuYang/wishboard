@@ -1,0 +1,22 @@
+{
+  "modules": [
+    {
+      "name": "CHG",
+      "zone": "left-top",
+      "members": ["U1", "R4", "R6", "R7", "C3"],
+      "title": "锂电池充电管理"
+    },
+    {
+      "name": "PWR_PATH",
+      "zone": "right-top",
+      "members": ["U2", "U3", "C2"],
+      "title": "电源路径切换"
+    },
+    {
+      "name": "VBAT_SENSE",
+      "zone": "left-bottom",
+      "members": ["Q1", "Q2", "R1", "R2", "R3", "R5", "C1"],
+      "title": "电池电压采样"
+    }
+  ]
+}

@@ -25,6 +25,9 @@ build/
 # ---- 本地工具（第三方二进制不入库）----
 tools/
 
+# ---- EDA 工具链状态（workflow/checkpoints/audit，机器相关）----
+.easyeda-state/
+
 # ---- EDA 工程中间件 ----
 *.eprj3.bak
 *.autosave
